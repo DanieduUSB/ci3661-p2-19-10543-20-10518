@@ -24,3 +24,11 @@ compatibles(A, B) :-
     A \== B,
     N1 \== N2,
     A1 \== A2.
+
+% terna(?Mano, ?Puente, ?Buscado)
+terna(M, P, B) :-
+    en_mano(M),
+    en_mazo(P, _),
+    en_mazo(B, _),
+    compatibles(M, P),
+    compatibles(P, B).
