@@ -1,40 +1,47 @@
 :- ensure_loaded('catalogo.pl').
 
-copias_invalidas(N, K) :-
+error_mazo(copias_invalidas(N, K)) :-
     en_mazo(N, K),
-    (K < 1; K > 3).
+    (\+ integer(K), K < 1; K > 3).
 
-repetida_en_mazo(N) :-
+error_mazo(repetida_en_mazo(N)) :-
     en_mazo(N, _),
     findall(K, en_mazo(N, K), Copias),
     length(Copias, Cantidad),
     Cantidad > 1.
 
-desconocida(N) :-
+error_mazo(desconocida(N)) :-
     (en_mazo(N, _); en_mano(N)),
     \+ nombre_catalogo(N).
 
-mano_no_mostro(N) :-
+error_mazo(mano_no_mostro(N)) :-
     en_mano(N),
     conjuro(N).
 
-duplicada(N) :-
+error_mazo(duplicada(N)) :-
     nombre_catalogo(N),
     findall(_, nombre_catalogo(N), Apariciones),
     length(Apariciones, Cantidad),
     Cantidad > 1.
 
-nivel_invalido(N, V) :-
+error_mazo(nivel_invalido(N, V)) :-
     mostro(N, V, _, _),
-    (V < 1; V > 12).
+    (\+ integer(V), V < 1; V > 12).
 
-poder_invalido(N, V) :-
+error_mazo(poder_invalido(N, V)) :-
     mostro(N, _, _, V),
-    (V < 0; V mod 50 =\= 0).
+    (\+ integer(V), V < 0; V mod 50 =\= 0).
 
-atributo_invalido(N, V) :-
+error_mazo(atributo_invalido(N, V)) :-
     mostro(N, _, V, _),
     \+ member(V, [agua, fuego, viento, tierra, luz, oscuridad, divino]).
 
 nombre_catalogo(N) :- mostro(N, _, _, _).
 nombre_catalogo(N) :- conjuro(N).
+
+errores_mazo(Es) :-
+    findall(E, error_mazo(E), Errores),
+    sort(Errores, Es).
+
+mazo_valido :-
+    errores_mazo([]).
