@@ -43,3 +43,8 @@ print_ternas([]).
 print_ternas([M-P-B | Resto]) :-
     format('~w ~w ~w~n', [M, P, B]),
     print_ternas(Resto).
+
+% puentes(+Mano, +Buscado, -Puentes)
+puentes(M, B, Ps) :-
+    findall(P, terna(M, P, B), Puentes),
+    sort(Puentes, Ps).
