@@ -32,3 +32,14 @@ terna(M, P, B) :-
     en_mazo(B, _),
     compatibles(M, P),
     compatibles(P, B).
+
+% mundo_chiquito
+mundo_chiquito :-
+    setof(M-P-B, terna(M, P, B), Ternas),
+    print_ternas(Ternas).
+
+% print_ternas(+Ternas)
+print_ternas([]).
+print_ternas([M-P-B | Resto]) :-
+    format('~w ~w ~w~n', [M, P, B]),
+    print_ternas(Resto).
