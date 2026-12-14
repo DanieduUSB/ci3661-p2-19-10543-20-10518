@@ -1,3 +1,5 @@
+:- ensure_loaded('catalogo.pl').
+
 cargar_mazo(Archivo) :-
     open(Archivo, read, Stream),
     retractall(mostro(_, _, _, _)),
@@ -17,3 +19,19 @@ procesar_termino(Termino, Stream) :-
     Termino \== end_of_file,
     assertz(Termino),
     leer_mazo(Stream).
+
+guardar_mazo(Archivo) :-
+    open(Archivo, write, Stream),
+    guardar_hechos(Stream),
+    close(Stream).
+
+guardar_hechos(Stream) :-
+    forall(mostro(N, L, A, P),  escribir_hecho(Stream, mostro(N, L, A, P))),
+    forall(conjuro(N),          escribir_hecho(Stream, conjuro(N))),
+    forall(en_mazo(N, C),       escribir_hecho(Stream, en_mazo(N, C))),
+    forall(en_mano(N),          escribir_hecho(Stream, en_mano(N))).
+
+escribir_hecho(Stream, Hecho) :-
+    writeq(Stream, Hecho),
+    write(Stream, '.'),
+    nl(Stream).
