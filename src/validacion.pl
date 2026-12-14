@@ -2,7 +2,7 @@
 
 error_mazo(copias_invalidas(N, K)) :-
     en_mazo(N, K),
-    (\+ integer(K), K < 1; K > 3).
+    (\+ integer(K); K < 1; K > 3).
 
 error_mazo(repetida_en_mazo(N)) :-
     en_mazo(N, _),
