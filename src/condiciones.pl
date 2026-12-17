@@ -7,6 +7,26 @@
 :- op(950, xfy, y).
 :- op(960, xfy, o).
 
+% cartas(+Condicion, ?Lista)
+
+
+% cumple_condicion(+Mostro, +Condicion)
+cumple_condicion(N, no C) :-
+    \+ cumple_condicion(N, C).
+
+cumple_condicion(N, C1 y C2) :-
+    cumple_condicion(N, C1),
+    cumple_condicion(N, C2).
+
+cumple_condicion(N, C1 o C2) :-
+    (cumple_condicion(N, C1);
+    cumple_condicion(N, C2)).
+
+cumple_condicion(N, C) :-
+    C =.. [Op, Car, Valor],
+    caracteristica(N, Car, V),
+    comparar(Op, V, Valor).
+
 % caracteristica(+Mostro, ?Caracteristica, ?Valor)
 caracteristica(N, nivel, V) :-
     mostro(N, V, _, _).
