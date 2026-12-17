@@ -442,3 +442,86 @@ test(guardar_y_cargar_mazo_vacio,
     assertion(Estado == []).
 
 :- end_tests(archivos).
+
+% ==================================================
+% Pruebas de evaluación de condiciones
+% ==================================================
+
+:- begin_tests(condiciones).
+
+test(igualdad,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [a, b])]) :-
+    cartas(nivel = 1, L).
+
+test(desigualdad,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [b, c, d])]) :-
+    cartas(atributo \= luz, L).
+
+test(mayor_que,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [c, d])]) :-
+    cartas(nivel > 1, L).
+
+test(menor_que,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [a, b])]) :-
+    cartas(poder < 2000, L).
+
+test(mayor_o_igual,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [c, d])]) :-
+    cartas(poder >= 2000, L).
+
+test(menor_o_igual,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [a, b, c])]) :-
+    cartas(nivel =< 2, L).
+
+test(negacion,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [a, d])]) :-
+    cartas(no atributo = agua, L).
+
+test(conjuncion,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [b])]) :-
+    cartas(nivel = 1 y atributo = agua, L).
+
+test(disyuncion,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [a, b, c])]) :-
+    cartas(atributo = luz o atributo = agua, L).
+
+test(precedencia_y_o,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [a, b])]) :-
+    cartas(atributo = luz o atributo = agua y nivel = 1, L).
+
+test(precedencia_no_y,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [c])]) :-
+    cartas(no nivel = 1 y atributo = agua, L).
+
+test(resultados_sin_repeticiones,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [a, b, c])]) :-
+    cartas(nivel = 1 o atributo = agua, L).
+
+test(sin_resultados,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [])]) :-
+    cartas(nivel > 12, L).
+
+test(cartas_fuera_del_mazo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [d])]) :-
+    cartas(atributo = fuego, L).
+
+test(comparacion_aritmetica_invalida,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [])]) :-
+    cartas(atributo > luz, L).
+
+:- end_tests(condiciones).
