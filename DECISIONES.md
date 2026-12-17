@@ -95,3 +95,35 @@ La representación permite agregar un nuevo mostro a un camino mediante unificac
 La comprobación de los mostros previamente visitados dentro de cada camino evita los ciclos, y debido a que el catálogo es finito, existe una cantidad finita de caminos sin repeticiones, garantizando la terminación de la búsqueda.
 
 Como desventaja, un mismo mostro puede explorarse mediante diferentes caminos, aumentando el consumo de memoria y el tiempo de ejecución frente a una implementación con visitados globales.
+
+---
+
+## ADR 4 — Recolección y validación de errores del mazo
+
+**Autor:** Daniela
+
+### Contexto
+
+El programa debe detectar todos los errores presentes en el catálogo, mazo y mano, sin detener la validación al encontrar el primero. Los errores deben representarse mediante los términos establecidos en el enunciado y devolverse en una lista ordenada.
+
+### Opciones consideradas
+
+- Implementar un predicado independiente para cada tipo de error y concatenar sus resultados.
+- Utilizar un único predicado que compruebe secuencialmente todas las restricciones.
+- Definir un predicado auxiliar con una cláusula por cada tipo de error y reunir sus soluciones mediante `findall/3`.
+
+### Decisión
+
+Se decidió implementar el predicado `error_mazo/1`, con una cláusula por cada tipo de error. Cada cláusula genera el término correspondiente cuando se incumple alguna de las restricciones.
+
+El predicado `errores_mazo/1` utiliza `findall/3` para reunir todos los errores y `sort/2` para ordenarlos y eliminar repeticiones.
+
+La negación por fallo (`\+`) se utiliza para detectar cartas desconocidas, atributos inválidos y valores que no son enteros. Estas comprobaciones se realizan después de obtener los valores correspondientes de la base de conocimiento.
+
+### Consecuencias
+
+La implementación permite incorporar nuevas restricciones agregando cláusulas a `error_mazo/1`, sin modificar la lógica de recolección de errores.
+
+El uso de `findall/3` permite obtener una lista vacía cuando no existen errores, simplificando la implementación de `mazo_valido/0`.
+
+La negación por fallo sería insegura si se aplicara antes de instanciar las variables que se desean comprobar, por ejemplo, evaluar `\+ nombre_catalogo(N)` con N libre comprobaría si no existe ninguna carta en el catálogo, en lugar de determinar si una carta particular es desconocida.
