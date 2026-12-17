@@ -227,6 +227,14 @@ test(cadena_no_devuelve_caminos_mayores,
     assertz(user:mostro(f, 2, viento, 2500)),
     findall(C, cadena_minima(a, c, C), Cadenas).
 
+test(cadena_mostro_inexistente,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    cadena_minima(inexistente, inexistente, _).
+
+test(cadena_conjuro,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    cadena_minima(mundo_chiquito, mundo_chiquito, _).
+
 :- end_tests(busqueda).
 
 % ==================================================
