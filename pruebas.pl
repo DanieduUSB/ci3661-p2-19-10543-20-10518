@@ -525,3 +525,120 @@ test(comparacion_aritmetica_invalida,
     cartas(atributo > luz, L).
 
 :- end_tests(condiciones).
+
+% ==================================================
+% Pruebas de DCG
+% ==================================================
+
+:- begin_tests(consultas).
+
+test(consulta_ternas,
+     [true(C == ternas(kyubey)), nondet]) :-
+    leer_consulta("ternas con kyubey", C).
+
+test(consulta_puentes,
+     [true(C == puentes(madoka, homura)), nondet]) :-
+    leer_consulta("puentes de madoka a homura", C).
+
+test(consulta_cadena,
+     [true(C == cadena(kyubey, walpurgis)), nondet]) :-
+    leer_consulta("cadena de kyubey a walpurgis", C).
+
+test(consulta_cartas_igualdad,
+     [true(C == cartas(nivel = 7)), nondet]) :-
+    leer_consulta("cartas con nivel 7", C).
+
+test(consulta_mayor_que,
+     [true(C == cartas(nivel > 5)), nondet]) :-
+    leer_consulta("cartas con nivel mayor que 5", C).
+
+test(consulta_menor_que,
+     [true(C == cartas(poder < 2000)), nondet]) :-
+    leer_consulta("cartas con poder menor que 2000", C).
+
+test(consulta_atributo,
+     [true(C == cartas(atributo = luz)), nondet]) :-
+    leer_consulta("cartas con atributo luz", C).
+
+test(consulta_cuantas,
+     [true(C == cuantas(atributo = agua)), nondet]) :-
+    leer_consulta("cuantas cartas con atributo agua", C).
+
+test(consulta_cuantas_tilde,
+     [true(C == cuantas(atributo = agua)), nondet]) :-
+    leer_consulta("cuántas cartas con atributo agua", C).
+
+test(consulta_mayusculas,
+     [true(C == ternas(madoka)), nondet]) :-
+    leer_consulta("TERNAS CON MADOKA", C).
+
+test(consulta_espacios_extra,
+     [true(C == puentes(madoka, homura)), nondet]) :-
+    leer_consulta("  puentes   de madoka  a   homura  ", C).
+
+test(consulta_mayusculas_y_tilde,
+     [true(C == cuantas(nivel = 5)), nondet]) :-
+    leer_consulta("CUÁNTAS CARTAS CON NIVEL 5", C).
+
+test(precedencia_no_y,
+     [true(C == cartas(y(no(=(atributo, luz)), >(nivel, 5)))),
+      nondet]) :-
+    leer_consulta(
+        "cartas con no atributo luz y nivel mayor que 5",
+        C).
+
+test(precedencia_y_o,
+     [true(C == cartas(o(=(atributo, luz),
+                        y(=(atributo, agua), >(nivel, 5))))),
+      nondet]) :-
+    leer_consulta(
+        "cartas con atributo luz o atributo agua y nivel mayor que 5",
+        C).
+
+test(precedencia_completa,
+     [true(C == cartas(o(=(atributo, luz),
+                        y(>(nivel, 5), no(=(atributo, oscuridad)))))),
+      nondet]) :-
+    leer_consulta(
+        "cartas con atributo luz o nivel mayor que 5 y no atributo oscuridad",
+        C).
+
+test(asociatividad_o,
+     [true(C == cartas(o(=(atributo, luz),
+                        o(=(atributo, agua), =(atributo, fuego))))),
+      nondet]) :-
+    leer_consulta(
+        "cartas con atributo luz o atributo agua o atributo fuego",
+        C).
+
+test(asociatividad_y,
+     [true(C == cartas(y(>(nivel, 5),
+                        y(=(atributo, luz), >(poder, 2000))))),
+      nondet]) :-
+    leer_consulta(
+        "cartas con nivel mayor que 5 y atributo luz y poder mayor que 2000",
+        C).
+
+test(negacion_multiple,
+     [true(C == cartas(no(no(=(atributo, luz))))), nondet]) :-
+    leer_consulta("cartas con no no atributo luz", C).
+
+test(consulta_invalida, [fail]) :-
+    leer_consulta("hola mundo", _).
+
+test(consulta_incompleta, [fail]) :-
+    leer_consulta("puentes de madoka a", _).
+
+test(condicion_incompleta, [fail]) :-
+    leer_consulta("cartas con nivel mayor que", _).
+
+test(nivel_no_numerico, [fail]) :-
+    leer_consulta("cartas con nivel abc", _).
+
+test(caracteristica_invalida, [fail]) :-
+    leer_consulta("cartas con defensa 1000", _).
+
+test(tokens_sobrantes, [fail]) :-
+    leer_consulta("ternas con kyubey palabras extra", _).
+
+:- end_tests(consultas).
