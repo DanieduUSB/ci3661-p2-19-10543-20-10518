@@ -12,6 +12,32 @@ Proyecto #2 Laboratorio de Lenguajes de Programación (CI3661) Trimestre Sep-Dic
 swipl mundo_chiquito.pl
 ```
 
+## Ejemplo de uso
+
+Cargar el mazo original:
+
+```prolog
+?- cargar_mazo('mazos/best_card_game.pl').
+```
+
+Validar el mazo:
+
+```prolog
+?- mazo_valido.
+```
+
+Mostrar las ternas disponiles:
+
+```prolog
+?- mundo_chiquito.
+```
+
+Consultar cartas del catálogo:
+
+```prolog
+?- cartas(nivel > 5, L).
+```
+
 ## Pruebas
 
 ```bash
@@ -21,5 +47,5 @@ swipl -g run_tests -t halt pruebas.pl
 Se espera:
 
 ```
-% All 100 tests passed in 0.090 seconds (0.090 cpu)
+% All 100 tests passed in X seconds (X cpu)
 ```
