@@ -8,7 +8,11 @@
 :- op(960, xfy, o).
 
 % cartas(+Condicion, ?Lista)
-
+cartas(C, L) :-
+    findall(N,
+            (mostro(N, _, _, _), cumple_condicion(N, C)),
+            Encontradas),
+    sort(Encontradas, L).
 
 % cumple_condicion(+Mostro, +Condicion)
 cumple_condicion(N, no C) :-
