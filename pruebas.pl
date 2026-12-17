@@ -73,3 +73,105 @@ preparar_archivo(Archivo) :-
 limpiar_archivo(Archivo) :-
     delete_file(Archivo),
     limpiar_mazo.
+
+% ==================================================
+% Pruebas del núcleo
+% ==================================================
+
+:- begin_tests(nucleo).
+
+test(compatibles_mismo_nivel,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), nondet]) :-
+    compatibles(a, b).
+
+test(compatibles_mismo_atributo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), nondet]) :-
+    compatibles(b, c).
+
+test(compatibles_mismo_poder,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), nondet]) :-
+    assertz(user:mostro(e, 8, tierra, 1000)),
+    compatibles(a, e).
+
+test(incompatibles_sin_caracteristicas,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    compatibles(a, c).
+
+test(incompatibles_dos_caracteristicas,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    assertz(user:mostro(e, 1, luz, 3500)),
+    compatibles(a, e).
+
+test(incompatible_consigo_mismo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    compatibles(a, a).
+
+test(incompatible_con_conjuro,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    compatibles(a, mundo_chiquito).
+
+test(terna_valida,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), nondet]) :-
+    terna(a, b, c).
+
+test(terna_mismo_mostro_mano_buscado,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), nondet]) :-
+    terna(a, b, a).
+
+test(terna_sin_copia_en_mazo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    retractall(user:en_mazo(a, _)),
+    terna(a, b, a).
+
+test(terna_sin_puente_en_mazo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    retractall(user:en_mazo(b, _)),
+    terna(a, b, c).
+
+test(terna_sin_mostro_en_mano,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    retractall(user:en_mano(a)),
+    terna(a, b, c).
+
+test(terna_con_conjuro,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    terna(a, mundo_chiquito, c).
+
+test(copias_no_generan_ternas_repetidas,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Ternas == [a-b-c])]) :-
+    findall(a-b-c, terna(a, b, c), Ternas).
+
+test(puentes_validos,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Ps == [b])]) :-
+    puentes(a, c, Ps).
+
+test(puentes_inexistentes,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Ps == [])]) :-
+    puentes(a, d, Ps).
+
+test(puentes_sin_duplicados,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Ps == [b])]) :-
+    assertz(user:en_mazo(b, 2)),
+    puentes(a, c, Ps).
+
+test(mundo_chiquito_ordenado,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Texto == "a b a\na b c\nb a b\nb c b\nc b a\nc b c\n")]) :-
+    with_output_to(string(Texto), mundo_chiquito).
+
+test(mundo_chiquito_sin_duplicados,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Texto == "a b a\na b c\nb a b\nb c b\nc b a\nc b c\n")]) :-
+    assertz(user:en_mano(a)),
+    assertz(user:en_mazo(b, 2)),
+    with_output_to(string(Texto), mundo_chiquito).
+
+test(mundo_chiquito_vacio,
+     [setup(limpiar_mazo), cleanup(limpiar_mazo), fail]) :-
+    mundo_chiquito.
+
+:- end_tests(nucleo).
