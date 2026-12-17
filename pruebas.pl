@@ -14,3 +14,62 @@ limpiar_mazo :-
     retractall(conjuro(_)),
     retractall(en_mazo(_, _)),
     retractall(en_mano(_)).
+
+% Prepara un catálogo y un mazo válidos para las pruebas.
+preparar_mazo :-
+    limpiar_mazo,
+    assertz(mostro(a, 1, luz, 1000)),
+    assertz(mostro(b, 1, agua, 1500)),
+    assertz(mostro(c, 2, agua, 2000)),
+    assertz(mostro(d, 5, fuego, 3000)),
+
+    assertz(conjuro(mundo_chiquito)),
+
+    assertz(en_mazo(a, 3)),
+    assertz(en_mazo(b, 2)),
+    assertz(en_mazo(c, 1)),
+    assertz(en_mazo(mundo_chiquito, 1)),
+
+    assertz(en_mano(a)),
+    assertz(en_mano(b)),
+    assertz(en_mano(c)).
+
+% Prepara un mazo con los ocho tipos de errores.
+preparar_mazo_invalido :-
+    limpiar_mazo,
+
+    assertz(mostro(a, 13, luz, 1000)),
+    assertz(mostro(b, 2, hielo, 1025)),
+    assertz(mostro(c, 3, fuego, 2000)),
+    assertz(mostro(c, 3, fuego, 2000)),
+
+    assertz(conjuro(mundo_chiquito)),
+
+    assertz(en_mazo(a, 4)),
+    assertz(en_mazo(a, 2)),
+    assertz(en_mazo(desconocida, 1)),
+
+    assertz(en_mano(mundo_chiquito)).
+
+% Obtiene todos los hechos actuales, conservando duplicados.
+estado_mazo(Estado) :-
+    findall(mostro(N, L, A, P), mostro(N, L, A, P), Mostros),
+
+    findall(conjuro(N), conjuro(N), Conjuros),
+
+    findall(en_mazo(N, C), en_mazo(N, C), Mazo),
+
+    findall(en_mano(N), en_mano(N), Mano),
+
+    append([Mostros, Conjuros, Mazo, Mano], Estado).
+
+% Prepara un archivo temporal para las pruebas de guardado.
+preparar_archivo(Archivo) :-
+    preparar_mazo,
+    tmp_file_stream(text, Archivo, Stream),
+    close(Stream).
+
+% Elimina el archivo temporal y limpia el mazo.
+limpiar_archivo(Archivo) :-
+    delete_file(Archivo),
+    limpiar_mazo.
