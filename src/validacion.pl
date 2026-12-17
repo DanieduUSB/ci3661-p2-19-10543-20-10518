@@ -2,7 +2,9 @@
 
 error_mazo(copias_invalidas(N, K)) :-
     en_mazo(N, K),
-    (\+ integer(K); K < 1; K > 3).
+    (\+ integer(K);
+    integer(K), (K < 1; K > 3)
+    ).
 
 error_mazo(repetida_en_mazo(N)) :-
     en_mazo(N, _),
@@ -26,11 +28,15 @@ error_mazo(duplicada(N)) :-
 
 error_mazo(nivel_invalido(N, V)) :-
     mostro(N, V, _, _),
-    (\+ integer(V); V < 1; V > 12).
+    (\+ integer(V);
+    integer(V), (V < 1; V > 12)
+    ).
 
 error_mazo(poder_invalido(N, V)) :-
     mostro(N, _, _, V),
-    (\+ integer(V); V < 0; V mod 50 =\= 0).
+    (\+ integer(V);
+    integer(V), (V < 0; V mod 50 =\= 0)
+    ).
 
 error_mazo(atributo_invalido(N, V)) :-
     mostro(N, _, V, _),

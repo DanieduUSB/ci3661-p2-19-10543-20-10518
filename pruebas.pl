@@ -351,6 +351,24 @@ test(todos_los_errores,
     errores_mazo(Es),
     assertion(Es == Esperados).
 
+test(copias_no_enteras,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [copias_invalidas(d, 1.5)])]) :-
+    assertz(user:en_mazo(d, 1.5)),
+    errores_mazo(Es).
+
+test(nivel_no_entero,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [nivel_invalido(e, abc)])]) :-
+    assertz(user:mostro(e, abc, luz, 1000)),
+    errores_mazo(Es).
+
+test(poder_no_entero,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [poder_invalido(e, 150.5)])]) :-
+    assertz(user:mostro(e, 1, luz, 150.5)),
+    errores_mazo(Es).
+
 :- end_tests(validacion).
 
 % ==================================================
