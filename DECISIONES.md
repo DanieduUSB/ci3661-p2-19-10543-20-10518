@@ -31,3 +31,67 @@ Se separa la generación de jugadas de su presentación, manteniendo sencilla la
 Como contrapartida, es necesario reunir todas las ternas antes de imprimirlas. Además, `setof/3` falla cuando no existen soluciones.
 
 ---
+
+## ADR 2 — Reconocimiento de consultas y precedencia de operadores
+
+**Autor:** Daniel
+
+### Contexto
+
+Las consultas deben reconocerse mediante una DCG y traducirse a términos de Prolog. Las condiciones pueden contener los conectores `no`, `y` y `o`, respetando su precedencia y asociatividad.
+
+### Opciones consideradas
+
+- Utilizar una única regla gramatical para reconocer todos los conectores.
+- Reconocer las condiciones sin considerar la precedencia y reorganizar posteriormente el término obtenido.
+- Estratificar la gramática en diferentes niveles según la precedencia de los operadores.
+
+### Decisión
+
+Se decidió dividir la gramática en los predicados `condicion_o`, `condicion_y`, `condicion_no` y `condicion_simple`.
+
+Cada nivel reconoce las expresiones de mayor precedencia antes de procesar su propio operador, De manera que `no` tiene mayor precedencia que `y`, y este tiene mayor precedencia que `o`.
+
+Los operadores binarios se implementan mediante recursión por la derecha, respetando la asociatividad establecida por su declaración `xfy`.
+
+Antes de aplicar la DCG, el texto se convierte a minúsculas y se divide en una lista de tokens. Las condiciones simples se construyen mediante el operador `=..`, generando términos compatibles con `cartas/2`.
+
+### Consecuencias
+
+La división permite obtener directamente la estructura correcta de las condiciones, sin necesidad de reorganizar los términos después de reconocerlos.
+
+Se evita la recursión por la izquierda, que podría provocar una búsqueda infinita al realizar llamadas recursivas sin consumir tokens.
+
+La gramática resulta más extensa que una implementación con una única regla, pero facilita su comprensión.
+
+---
+
+## ADR 3 — Representación de la frontera en la búsqueda en anchura
+
+**Autor:** Daniel
+
+### Contexto
+
+El predicado `cadena_minima/3` debe encontrar un camino de longitud mínima entre dos mostros compatibles, utilizando búsqueda en anchura. El algoritmo debe terminar incluso cuando existan ciclos o cuando el destino sea inalcanzable.
+
+### Opciones consideradas
+
+- Representar la frontera mediante una cola de caminos completos.
+- Representar únicamente los nodos pendientes y almacenar información adicional sobre sus predecesores.
+- Mantener una lista global de nodos visitados para evitar explorar un mismo nodo mediante caminos diferentes.
+
+### Decisión
+
+Se decidió representar la frontera mediante una lista de caminos invertidos. Cada camino almacena el mostro actual en la cabeza y los mostros recorridos anteriormente en la cola.
+
+Para expandir un camino se utiliza `findall/3`, obteniendo todos los mostros compatibles con el actual que no estén presentes en dicho camino. Los nuevos caminos se agregan al final de la frontera mediante `append/3`.
+
+Cuando se alcanza el destino, se utiliza `reverse/2` para recuperar el orden original del camino.
+
+### Consecuencias
+
+La representación permite agregar un nuevo mostro a un camino mediante unificación, sin recorrer toda la lista.
+
+La comprobación de los mostros previamente visitados dentro de cada camino evita los ciclos, y debido a que el catálogo es finito, existe una cantidad finita de caminos sin repeticiones, garantizando la terminación de la búsqueda.
+
+Como desventaja, un mismo mostro puede explorarse mediante diferentes caminos, aumentando el consumo de memoria y el tiempo de ejecución frente a una implementación con visitados globales.
