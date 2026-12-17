@@ -228,3 +228,127 @@ test(cadena_no_devuelve_caminos_mayores,
     findall(C, cadena_minima(a, c, C), Cadenas).
 
 :- end_tests(busqueda).
+
+% ==================================================
+% Pruebas de validación
+% ==================================================
+
+:- begin_tests(validacion).
+
+test(mazo_valido,
+     [setup(preparar_mazo), cleanup(limpiar_mazo)]) :-
+    mazo_valido.
+
+test(mazo_invalido,
+     [setup(preparar_mazo_invalido),
+      cleanup(limpiar_mazo), fail]) :-
+    mazo_valido.
+
+test(sin_errores,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [])]) :-
+    errores_mazo(Es).
+
+test(copias_invalidas,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [copias_invalidas(d, 4)])]) :-
+    assertz(user:en_mazo(d, 4)),
+    errores_mazo(Es).
+
+test(cero_copias,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [copias_invalidas(d, 0)])]) :-
+    assertz(user:en_mazo(d, 0)),
+    errores_mazo(Es).
+
+test(repetida_en_mazo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [repetida_en_mazo(a)])]) :-
+    assertz(user:en_mazo(a, 2)),
+    errores_mazo(Es).
+
+test(desconocida_en_mazo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [desconocida(x)])]) :-
+    assertz(user:en_mazo(x, 1)),
+    errores_mazo(Es).
+
+test(desconocida_en_mano,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [desconocida(x)])]) :-
+    assertz(user:en_mano(x)),
+    errores_mazo(Es).
+
+test(mano_no_mostro,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [mano_no_mostro(mundo_chiquito)])]) :-
+    assertz(user:en_mano(mundo_chiquito)),
+    errores_mazo(Es).
+
+test(duplicada,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [duplicada(a)])]) :-
+    assertz(user:mostro(a, 1, luz, 1000)),
+    errores_mazo(Es).
+
+test(duplicada_entre_mostro_y_conjuro,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [duplicada(d)])]) :-
+    assertz(user:conjuro(d)),
+    errores_mazo(Es).
+
+test(nivel_superior,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [nivel_invalido(e, 13)])]) :-
+    assertz(user:mostro(e, 13, luz, 1000)),
+    errores_mazo(Es).
+
+test(nivel_inferior,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [nivel_invalido(e, 0)])]) :-
+    assertz(user:mostro(e, 0, luz, 1000)),
+    errores_mazo(Es).
+
+test(poder_negativo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [poder_invalido(e, -100)])]) :-
+    assertz(user:mostro(e, 1, luz, -100)),
+    errores_mazo(Es).
+
+test(poder_no_multiplo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [poder_invalido(e, 1025)])]) :-
+    assertz(user:mostro(e, 1, luz, 1025)),
+    errores_mazo(Es).
+
+test(atributo_invalido,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [atributo_invalido(e, hielo)])]) :-
+    assertz(user:mostro(e, 1, hielo, 1000)),
+    errores_mazo(Es).
+
+test(valores_limite_validos,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Es == [])]) :-
+    assertz(user:mostro(e, 1, divino, 0)),
+    assertz(user:mostro(f, 12, oscuridad, 50)),
+    assertz(user:en_mazo(e, 1)),
+    assertz(user:en_mazo(f, 3)),
+    errores_mazo(Es).
+
+test(todos_los_errores,
+     [setup(preparar_mazo_invalido), cleanup(limpiar_mazo)]) :-
+    sort([
+        copias_invalidas(a, 4),
+        repetida_en_mazo(a),
+        desconocida(desconocida),
+        mano_no_mostro(mundo_chiquito),
+        duplicada(c),
+        nivel_invalido(a, 13),
+        poder_invalido(b, 1025),
+        atributo_invalido(b, hielo)
+    ], Esperados),
+    errores_mazo(Es),
+    assertion(Es == Esperados).
+
+:- end_tests(validacion).
