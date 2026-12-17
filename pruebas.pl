@@ -614,38 +614,34 @@ test(precedencia_no_y,
 
 test(precedencia_y_o,
      [true(C == cartas(o(=(atributo, luz),
-                        y(=(atributo, agua), >(nivel, 5))))),
-      nondet]) :-
+                        y(=(atributo, agua), >(nivel, 5)))))]) :-
     leer_consulta(
         "cartas con atributo luz o atributo agua y nivel mayor que 5",
         C).
 
 test(precedencia_completa,
      [true(C == cartas(o(=(atributo, luz),
-                        y(>(nivel, 5), no(=(atributo, oscuridad)))))),
-      nondet]) :-
+                        y(>(nivel, 5), no(=(atributo, oscuridad))))))]) :-
     leer_consulta(
         "cartas con atributo luz o nivel mayor que 5 y no atributo oscuridad",
         C).
 
 test(asociatividad_o,
      [true(C == cartas(o(=(atributo, luz),
-                        o(=(atributo, agua), =(atributo, fuego))))),
-      nondet]) :-
+                        o(=(atributo, agua), =(atributo, fuego)))))]) :-
     leer_consulta(
         "cartas con atributo luz o atributo agua o atributo fuego",
         C).
 
 test(asociatividad_y,
      [true(C == cartas(y(>(nivel, 5),
-                        y(=(atributo, luz), >(poder, 2000))))),
-      nondet]) :-
+                        y(=(atributo, luz), >(poder, 2000)))))]) :-
     leer_consulta(
         "cartas con nivel mayor que 5 y atributo luz y poder mayor que 2000",
         C).
 
 test(negacion_multiple,
-     [true(C == cartas(no(no(=(atributo, luz))))), nondet]) :-
+     [true(C == cartas(no(no(=(atributo, luz)))))]) :-
     leer_consulta("cartas con no no atributo luz", C).
 
 test(consulta_invalida, [fail]) :-
