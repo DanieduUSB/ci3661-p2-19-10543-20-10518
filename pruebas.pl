@@ -352,3 +352,93 @@ test(todos_los_errores,
     assertion(Es == Esperados).
 
 :- end_tests(validacion).
+
+% ==================================================
+% Pruebas de carga y guardado
+% ==================================================
+
+:- begin_tests(archivos).
+
+test(guardar_y_cargar,
+     [setup(preparar_archivo(Archivo)),
+      cleanup(limpiar_archivo(Archivo))]) :-
+    estado_mazo(Antes),
+
+    guardar_mazo(Archivo),
+    limpiar_mazo,
+    cargar_mazo(Archivo),
+
+    estado_mazo(Despues),
+    assertion(Antes == Despues).
+
+test(cargar_reemplaza_hechos,
+     [setup(preparar_archivo(Archivo)),
+      cleanup(limpiar_archivo(Archivo))]) :-
+    estado_mazo(Antes),
+    guardar_mazo(Archivo),
+
+    assertz(user:mostro(extra, 12, divino, 5000)),
+    assertz(user:en_mazo(extra, 1)),
+    assertz(user:en_mano(extra)),
+
+    cargar_mazo(Archivo),
+
+    estado_mazo(Despues),
+    assertion(Antes == Despues).
+
+test(guardar_conserva_duplicados,
+     [setup(preparar_archivo(Archivo)),
+      cleanup(limpiar_archivo(Archivo))]) :-
+    assertz(user:en_mazo(a, 3)),
+    assertz(user:mostro(a, 1, luz, 1000)),
+
+    estado_mazo(Antes),
+
+    guardar_mazo(Archivo),
+    limpiar_mazo,
+    cargar_mazo(Archivo),
+
+    estado_mazo(Despues),
+    assertion(Antes == Despues).
+
+test(cargar_mazo_invalido,
+     [setup(preparar_archivo(Archivo)),
+      cleanup(limpiar_archivo(Archivo))]) :-
+    preparar_mazo_invalido,
+    estado_mazo(Antes),
+
+    guardar_mazo(Archivo),
+    limpiar_mazo,
+    cargar_mazo(Archivo),
+
+    estado_mazo(Despues),
+    assertion(Antes == Despues).
+
+test(guardar_nombres_con_espacios,
+     [setup(preparar_archivo(Archivo)),
+      cleanup(limpiar_archivo(Archivo))]) :-
+    assertz(user:mostro('Mago Oscuro', 7, oscuridad, 2500)),
+    assertz(user:en_mazo('Mago Oscuro', 1)),
+
+    estado_mazo(Antes),
+
+    guardar_mazo(Archivo),
+    limpiar_mazo,
+    cargar_mazo(Archivo),
+
+    estado_mazo(Despues),
+    assertion(Antes == Despues).
+
+test(guardar_y_cargar_mazo_vacio,
+     [setup(preparar_archivo(Archivo)),
+      cleanup(limpiar_archivo(Archivo))]) :-
+    limpiar_mazo,
+    guardar_mazo(Archivo),
+
+    preparar_mazo,
+    cargar_mazo(Archivo),
+
+    estado_mazo(Estado),
+    assertion(Estado == []).
+
+:- end_tests(archivos).
