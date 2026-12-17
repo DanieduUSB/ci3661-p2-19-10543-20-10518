@@ -26,11 +26,11 @@ error_mazo(duplicada(N)) :-
 
 error_mazo(nivel_invalido(N, V)) :-
     mostro(N, V, _, _),
-    (\+ integer(V), V < 1; V > 12).
+    (\+ integer(V); V < 1; V > 12).
 
 error_mazo(poder_invalido(N, V)) :-
     mostro(N, _, _, V),
-    (\+ integer(V), V < 0; V mod 50 =\= 0).
+    (\+ integer(V); V < 0; V mod 50 =\= 0).
 
 error_mazo(atributo_invalido(N, V)) :-
     mostro(N, _, V, _),
