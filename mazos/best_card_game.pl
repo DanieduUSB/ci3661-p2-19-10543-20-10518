@@ -2,7 +2,7 @@ mostro(roy, 7, divino, 500).
 mostro(emoji_payaso, 12, luz, 5000).
 mostro(victor, 9, luz, 100).
 mostro(diputado, 4, tierra, 100).
-mostro(maduro, 1, oscuridad, 50).
+mostro(maduro, 1, oscuridad, 0).
 mostro(daniela, 7, fuego, 500).
 mostro(arian, 8, agua, 400).
 mostro(divinoo, 3, tierra, 200).
