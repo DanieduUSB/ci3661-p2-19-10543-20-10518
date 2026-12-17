@@ -2,7 +2,9 @@
 
 % cadena_minima(+X, +Y, -Cadena)
 cadena_minima(X, Y, Cadena) :-
-    bfs([[X]], Y, Inv),
+    % Corte rojo (once): BFS encuentra primero un camino mínimo. Se descartan las soluciones
+    % posteriores que podrían corresponder a caminos de mayor longitud.
+    once(bfs([[X]], Y, Inv)),
     reverse(Inv, Cadena).
 
 % bfs(+Cola, +Fin, -Cadena)

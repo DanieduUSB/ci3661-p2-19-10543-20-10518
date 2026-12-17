@@ -8,7 +8,9 @@ leer_consulta(Texto, Consulta) :-
     string_lower(Texto, Minusculas),
     split_string(Minusculas, " \t\n\r", " \t\n\r", Palabras),
     maplist(atom_string, Tokens, Palabras),
-    phrase(consulta(Consulta), Tokens).
+    % Corte verde (once): la gramática reconoce una única interpretación válida
+    % para cada texto. Se descartan puntos de elección innecesarios
+    once(phrase(consulta(Consulta), Tokens)).
 
 % ==================================================
 % Tipos de consultas
