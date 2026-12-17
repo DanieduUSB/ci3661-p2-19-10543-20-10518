@@ -175,3 +175,56 @@ test(mundo_chiquito_vacio,
     mundo_chiquito.
 
 :- end_tests(nucleo).
+
+
+% ==================================================
+% Pruebas de búsqueda
+% ==================================================
+
+:- begin_tests(busqueda).
+
+test(cadena_directa,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Cadena == [a, b])]) :-
+    cadena_minima(a, b, Cadena).
+
+test(cadena_indirecta,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Cadena == [a, b, c])]) :-
+    cadena_minima(a, c, Cadena).
+
+test(cadena_inversa,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Cadena == [c, b, a])]) :-
+    cadena_minima(c, a, Cadena).
+
+test(cadena_mismo_mostro,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Cadena == [a])]) :-
+    cadena_minima(a, a, Cadena).
+
+test(cadena_inexistente,
+     [setup(preparar_mazo), cleanup(limpiar_mazo), fail]) :-
+    cadena_minima(a, d, _).
+
+test(cadena_usa_catalogo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Cadena == [a, b, c])]) :-
+    retractall(user:en_mazo(b, _)),
+    cadena_minima(a, c, Cadena).
+
+test(cadena_elige_camino_minimo,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Cadena == [a, b, c])]) :-
+    assertz(user:mostro(e, 3, luz, 2500)),
+    assertz(user:mostro(f, 2, viento, 2500)),
+    cadena_minima(a, c, Cadena).
+
+test(cadena_no_devuelve_caminos_mayores,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Cadenas == [[a, b, c]])]) :-
+    assertz(user:mostro(e, 3, luz, 2500)),
+    assertz(user:mostro(f, 2, viento, 2500)),
+    findall(C, cadena_minima(a, c, C), Cadenas).
+
+:- end_tests(busqueda).
