@@ -16,3 +16,30 @@ caracteristica(N, atributo, V) :-
 
 caracteristica(N, poder, V) :-
     mostro(N, _, _, V).
+
+% comparar(+Operador, +A, +B)
+comparar('=', A, B) :-
+    A == B.
+
+comparar('\\=', A, B) :-
+    A \== B.
+
+comparar('<', A, B) :-
+    number(A),
+    number(B),
+    A < B.
+
+comparar('>', A, B) :-
+    number(A),
+    number(B),
+    A > B.
+
+comparar('=<', A, B) :-
+    number(A),
+    number(B),
+    A =< B.
+
+comparar('>=', A, B) :-
+    number(A),
+    number(B),
+    A >= B.
