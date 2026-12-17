@@ -13,10 +13,10 @@ leer_mazo(Stream) :-
     read(Stream, Termino),
     procesar_termino(Termino, Stream).
 
-procesar_termino(end_of_file, _).
+procesar_termino(end_of_file, _) :-
+    !. % Corte verde: la lectura terminó y no hay más hechos
 
 procesar_termino(Termino, Stream) :-
-    Termino \== end_of_file,
     assertz(Termino),
     leer_mazo(Stream).
 
