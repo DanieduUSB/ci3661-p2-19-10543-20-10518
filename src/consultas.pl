@@ -3,6 +3,13 @@
 
 :- ensure_loaded('condiciones.pl').
 
+% leer_consulta(+Texto, ?Consulta)
+leer_consulta(Texto, Consulta) :-
+    string_lower(Texto, Minusculas),
+    split_string(Minusculas, " \t\n\r", " \t\n\r", Palabras),
+    maplist(atom_string, Tokens, Palabras),
+    phrase(consulta(Consulta), Tokens).
+
 % ==================================================
 % Tipos de consultas
 % ==================================================
