@@ -4,6 +4,37 @@
 :- ensure_loaded('condiciones.pl').
 
 % ==================================================
+% Condiciones y precedencia
+% ==================================================
+
+condicion(C) -->
+    condicion_o(C).
+
+
+% Disyunción: menor precedencia.
+condicion_o(C1 o C2) -->
+    condicion_y(C1), [o], condicion_o(C2).
+
+condicion_o(C) -->
+    condicion_y(C).
+
+
+% Conjunción: precedencia intermedia.
+condicion_y(C1 y C2) -->
+    condicion_no(C1), [y], condicion_y(C2).
+
+condicion_y(C) -->
+    condicion_no(C).
+
+
+% Negación: mayor precedencia.
+condicion_no(no C) -->
+    [no], condicion_no(C).
+
+condicion_no(C) -->
+    condicion_simple(C).
+
+% ==================================================
 % Condiciones simples
 % ==================================================
 
