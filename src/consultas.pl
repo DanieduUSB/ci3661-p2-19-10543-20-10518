@@ -4,6 +4,32 @@
 :- ensure_loaded('condiciones.pl').
 
 % ==================================================
+% Tipos de consultas
+% ==================================================
+
+consulta(ternas(N)) -->
+    [ternas, con], nombre(N).
+
+consulta(puentes(M, B)) -->
+    [puentes, de], nombre(M), [a], nombre(B).
+
+consulta(cadena(X, Y)) -->
+    [cadena, de], nombre(X), [a], nombre(Y).
+
+consulta(cartas(C)) -->
+    [cartas, con], condicion(C).
+
+consulta(cuantas(C)) -->
+    palabra_cuantas, [cartas, con], condicion(C).
+
+
+palabra_cuantas --> [cuantas].
+palabra_cuantas --> [cuántas].
+
+
+nombre(N) --> [N].
+
+% ==================================================
 % Condiciones y precedencia
 % ==================================================
 
