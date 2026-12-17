@@ -642,3 +642,44 @@ test(tokens_sobrantes, [fail]) :-
     leer_consulta("ternas con kyubey palabras extra", _).
 
 :- end_tests(consultas).
+
+% ==================================================
+% Pruebas de integración
+% ==================================================
+
+:- begin_tests(integracion).
+
+test(leer_y_evaluar_cartas,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(L == [b])]) :-
+    leer_consulta(
+        "cartas con nivel 1 y atributo agua",
+        cartas(Cond)),
+    cartas(Cond, L).
+
+test(leer_y_contar_cartas,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(N == 3)]) :-
+    leer_consulta(
+        "cuántas cartas con atributo luz o atributo agua",
+        cuantas(Cond)),
+    cartas(Cond, L),
+    length(L, N).
+
+test(leer_y_buscar_puentes,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Ps == [b])]) :-
+    leer_consulta(
+        "puentes de a a c",
+        puentes(M, B)),
+    puentes(M, B, Ps).
+
+test(leer_y_buscar_cadena,
+     [setup(preparar_mazo), cleanup(limpiar_mazo),
+      true(Cadena == [a, b, c])]) :-
+    leer_consulta(
+        "cadena de a a c",
+        cadena(X, Y)),
+    cadena_minima(X, Y, Cadena).
+
+:- end_tests(integracion).
