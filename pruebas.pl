@@ -533,56 +533,55 @@ test(comparacion_aritmetica_invalida,
 :- begin_tests(consultas).
 
 test(consulta_ternas,
-     [true(C == ternas(kyubey)), nondet]) :-
+     [true(C == ternas(kyubey))]) :-
     leer_consulta("ternas con kyubey", C).
 
 test(consulta_puentes,
-     [true(C == puentes(madoka, homura)), nondet]) :-
+     [true(C == puentes(madoka, homura))]) :-
     leer_consulta("puentes de madoka a homura", C).
 
 test(consulta_cadena,
-     [true(C == cadena(kyubey, walpurgis)), nondet]) :-
+     [true(C == cadena(kyubey, walpurgis))]) :-
     leer_consulta("cadena de kyubey a walpurgis", C).
 
 test(consulta_cartas_igualdad,
-     [true(C == cartas(nivel = 7)), nondet]) :-
+     [true(C == cartas(nivel = 7))]) :-
     leer_consulta("cartas con nivel 7", C).
 
 test(consulta_mayor_que,
-     [true(C == cartas(nivel > 5)), nondet]) :-
+     [true(C == cartas(nivel > 5))]) :-
     leer_consulta("cartas con nivel mayor que 5", C).
 
 test(consulta_menor_que,
-     [true(C == cartas(poder < 2000)), nondet]) :-
+     [true(C == cartas(poder < 2000))]) :-
     leer_consulta("cartas con poder menor que 2000", C).
 
 test(consulta_atributo,
-     [true(C == cartas(atributo = luz)), nondet]) :-
+     [true(C == cartas(atributo = luz))]) :-
     leer_consulta("cartas con atributo luz", C).
 
 test(consulta_cuantas,
-     [true(C == cuantas(atributo = agua)), nondet]) :-
+     [true(C == cuantas(atributo = agua))]) :-
     leer_consulta("cuantas cartas con atributo agua", C).
 
 test(consulta_cuantas_tilde,
-     [true(C == cuantas(atributo = agua)), nondet]) :-
+     [true(C == cuantas(atributo = agua))]) :-
     leer_consulta("cuántas cartas con atributo agua", C).
 
 test(consulta_mayusculas,
-     [true(C == ternas(madoka)), nondet]) :-
+     [true(C == ternas(madoka))]) :-
     leer_consulta("TERNAS CON MADOKA", C).
 
 test(consulta_espacios_extra,
-     [true(C == puentes(madoka, homura)), nondet]) :-
+     [true(C == puentes(madoka, homura))]) :-
     leer_consulta("  puentes   de madoka  a   homura  ", C).
 
 test(consulta_mayusculas_y_tilde,
-     [true(C == cuantas(nivel = 5)), nondet]) :-
+     [true(C == cuantas(nivel = 5))]) :-
     leer_consulta("CUÁNTAS CARTAS CON NIVEL 5", C).
 
 test(precedencia_no_y,
-     [true(C == cartas(y(no(=(atributo, luz)), >(nivel, 5)))),
-      nondet]) :-
+     [true(C == cartas(y(no(=(atributo, luz)), >(nivel, 5))))]) :-
     leer_consulta(
         "cartas con no atributo luz y nivel mayor que 5",
         C).
